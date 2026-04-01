@@ -1,13 +1,20 @@
 const employees = [
   {
     id: 1,
+    firstName: "Aarav",
     email: "employee1@example.com",
     password: "123",
+    taskNumbers: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
     tasks: [
       {
-        active: true,
-        newTask: true,
-        completed: false,
+        active: false,
+        newTask: false,
+        completed: true,
         failed: false,
         taskDate: "2026-03-31",
         taskTitle: "Fix login bug",
@@ -41,110 +48,26 @@ const employees = [
   },
   {
     id: 2,
+    firstName: "Vihaan",
     email: "employee2@example.com",
     password: "123",
+    taskNumbers: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 0,
+    },
     tasks: [
-      {
-        active: true,
-        newTask: true,
-        completed: false,
-        failed: false,
-        taskDate: "2026-03-31",
-        taskTitle: "Design landing page",
-        taskDescription: "Create responsive landing page",
-        category: "UI/UX",
-        assignedTo: "employee2@example.com",
-      },
       {
         active: false,
         newTask: false,
         completed: true,
         failed: false,
-        taskDate: "2026-03-29",
-        taskTitle: "Fix navbar",
-        taskDescription: "Resolve mobile navbar issues",
-        category: "Frontend",
-        assignedTo: "employee2@example.com",
-      },
-      {
-        active: true,
-        newTask: false,
-        completed: false,
-        failed: false,
-        taskDate: "2026-03-30",
-        taskTitle: "Add animations",
-        taskDescription: "Implement smooth UI animations",
-        category: "UI/UX",
-        assignedTo: "employee2@example.com",
-      },
-    ],
-  },
-  {
-    id: 3,
-    email: "employee3@example.com",
-    password: "123",
-    tasks: [
-      {
-        active: true,
-        newTask: true,
-        completed: false,
-        failed: false,
         taskDate: "2026-03-31",
-        taskTitle: "Database schema",
-        taskDescription: "Design MongoDB schema",
-        category: "Backend",
-        assignedTo: "employee3@example.com",
-      },
-      {
-        active: false,
-        newTask: false,
-        completed: true,
-        failed: false,
-        taskDate: "2026-03-27",
-        taskTitle: "Optimize queries",
-        taskDescription: "Improve DB performance",
-        category: "Database",
-        assignedTo: "employee3@example.com",
-      },
-      {
-        active: false,
-        newTask: false,
-        completed: false,
-        failed: true,
-        taskDate: "2026-03-26",
-        taskTitle: "Cache setup",
-        taskDescription: "Implement Redis caching",
-        category: "Backend",
-        assignedTo: "employee3@example.com",
-      },
-    ],
-  },
-  {
-    id: 4,
-    email: "employee4@example.com",
-    password: "123",
-    tasks: [
-      {
-        active: true,
-        newTask: true,
-        completed: false,
-        failed: false,
-        taskDate: "2026-03-31",
-        taskTitle: "Write test cases",
-        taskDescription: "Add unit tests",
-        category: "Testing",
-        assignedTo: "employee4@example.com",
-      },
-      {
-        active: true,
-        newTask: false,
-        completed: false,
-        failed: false,
-        taskDate: "2026-03-30",
-        taskTitle: "Bug fixing",
-        taskDescription: "Fix reported bugs",
-        category: "QA",
-        assignedTo: "employee4@example.com",
+        taskTitle: "Fix login bug",
+        taskDescription: "Resolve authentication issue in login module",
+        category: "Development",
+        assignedTo: "employee1@example.com",
       },
       {
         active: false,
@@ -152,50 +75,162 @@ const employees = [
         completed: true,
         failed: false,
         taskDate: "2026-03-28",
-        taskTitle: "Regression testing",
-        taskDescription: "Perform regression tests",
-        category: "Testing",
-        assignedTo: "employee4@example.com",
-      },
-    ],
-  },
-  {
-    id: 5,
-    email: "employee5@example.com",
-    password: "123",
-    tasks: [
-      {
-        active: true,
-        newTask: true,
-        completed: false,
-        failed: false,
-        taskDate: "2026-03-31",
-        taskTitle: "Deploy app",
-        taskDescription: "Deploy on production server",
-        category: "DevOps",
-        assignedTo: "employee5@example.com",
-      },
-      {
-        active: false,
-        newTask: false,
-        completed: true,
-        failed: false,
-        taskDate: "2026-03-29",
-        taskTitle: "Setup CI/CD",
-        taskDescription: "Configure pipeline",
-        category: "DevOps",
-        assignedTo: "employee5@example.com",
+        taskTitle: "Update UI",
+        taskDescription: "Improve dashboard UI responsiveness",
+        category: "UI/UX",
+        assignedTo: "employee1@example.com",
       },
       {
         active: false,
         newTask: false,
         completed: false,
         failed: true,
-        taskDate: "2026-03-27",
-        taskTitle: "Server monitoring",
-        taskDescription: "Setup monitoring tools",
-        category: "Infrastructure",
-        assignedTo: "employee5@example.com",
+        taskDate: "2026-03-25",
+        taskTitle: "API Integration",
+        taskDescription: "Integrate third-party API",
+        category: "Backend",
+        assignedTo: "employee1@example.com",
+      },
+    ],
+  },
+  {
+    id: 3,
+    firstName: "Arjun",
+    email: "employee3@example.com",
+    password: "123",
+    taskNumbers: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+    tasks: [
+      {
+        active: false,
+        newTask: true,
+        completed: true,
+        failed: true,
+        taskDate: "2026-03-31",
+        taskTitle: "Fix login bug",
+        taskDescription: "Resolve authentication issue in login module",
+        category: "Development",
+        assignedTo: "employee1@example.com",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskDate: "2026-03-28",
+        taskTitle: "Update UI",
+        taskDescription: "Improve dashboard UI responsiveness",
+        category: "UI/UX",
+        assignedTo: "employee1@example.com",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        taskDate: "2026-03-25",
+        taskTitle: "API Integration",
+        taskDescription: "Integrate third-party API",
+        category: "Backend",
+        assignedTo: "employee1@example.com",
+      },
+    ],
+  },
+  {
+    id: 4,
+    firstName: "Krishna",
+    email: "employee4@example.com",
+    password: "123",
+    taskNumbers: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 0,
+    },
+    tasks: [
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskDate: "2026-03-31",
+        taskTitle: "Fix login bug",
+        taskDescription: "Resolve authentication issue in login module",
+        category: "Development",
+        assignedTo: "employee1@example.com",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskDate: "2026-03-28",
+        taskTitle: "Update UI",
+        taskDescription: "Improve dashboard UI responsiveness",
+        category: "UI/UX",
+        assignedTo: "employee1@example.com",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        taskDate: "2026-03-25",
+        taskTitle: "API Integration",
+        taskDescription: "Integrate third-party API",
+        category: "Backend",
+        assignedTo: "employee1@example.com",
+      },
+    ],
+  },
+  {
+    id: 5,
+    firstName: "Rohan",
+    email: "employee5@example.com",
+    password: "123",
+    taskNumbers: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+    tasks: [
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskDate: "2026-03-31",
+        taskTitle: "Fix login bug",
+        taskDescription: "Resolve authentication issue in login module",
+        category: "Development",
+        assignedTo: "employee1@example.com",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        taskDate: "2026-03-28",
+        taskTitle: "Update UI",
+        taskDescription: "Improve dashboard UI responsiveness",
+        category: "UI/UX",
+        assignedTo: "employee1@example.com",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        taskDate: "2026-03-25",
+        taskTitle: "API Integration",
+        taskDescription: "Integrate third-party API",
+        category: "Backend",
+        assignedTo: "employee1@example.com",
       },
     ],
   },
@@ -204,6 +239,7 @@ const employees = [
 const admin = [
   {
     id: 1,
+    firstName: "Santosh",
     email: "admin@example.com",
     password: "123",
   },
@@ -216,7 +252,24 @@ export const setLocalStorage = () => {
 
 export const getLocalStorage = () => {
   const employees = JSON.parse(localStorage.getItem("employees"));
-  const admin = JSON.parse(localStorage.getItem("admin"))
-  
-  return {employees, admin}
+  const admin = JSON.parse(localStorage.getItem("admin"));
+
+  //console.log(employees, admin);
+
+  return { employees, admin };
 };
+
+// export const getLocalStorage = () => {
+//   let employees = JSON.parse(localStorage.getItem("employees"));
+//   let admin = JSON.parse(localStorage.getItem("admin"));
+
+//   if (!employees || !admin) {
+//     setLocalStorage();
+//     employees = JSON.parse(localStorage.getItem("employees"));
+//     admin = JSON.parse(localStorage.getItem("admin"));
+//   }
+
+//   // console.log(employees, admin);
+
+//   return { employees, admin };
+// };

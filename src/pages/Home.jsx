@@ -1,25 +1,15 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import Navbar from "../components/common/Navbar";
+import Footer from "../components/common/Footer";
 
 const Home = () => {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
-
       {/* NAVBAR */}
-      <nav className="flex justify-between items-center px-6 py-4 border-b border-gray-700">
-        <h1 className="text-xl font-bold text-emerald-400">
-          EMS
-        </h1>
-
-        <button
-          onClick={() => navigate("/login")}
-          className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 rounded-lg transition"
-        >
-          Login
-        </button>
-      </nav>
+      <Navbar />
 
       {/* HERO SECTION */}
       <section className="flex flex-col items-center justify-center text-center px-6 py-16 sm:py-24">
@@ -28,13 +18,13 @@ const Home = () => {
         </h2>
 
         <p className="text-gray-400 mt-4 max-w-xl">
-          A simple and powerful system to assign tasks, track progress,
-          and manage teams — all in one place.
+          A simple and powerful system to assign tasks, track progress, and
+          manage teams — all in one place.
         </p>
 
         <button
           onClick={() => navigate("/login")}
-          className="mt-6 px-6 py-3 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-lg font-semibold transition"
+          className="mt-6 px-6 py-3 cursor-pointer active:scale-95 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-lg font-semibold transition"
         >
           Get Started
         </button>
@@ -42,7 +32,6 @@ const Home = () => {
 
       {/* FEATURES */}
       <section className="px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-
         <div className="bg-white/10 p-6 rounded-xl border border-gray-700">
           <h3 className="text-lg font-semibold mb-2">Task Management</h3>
           <p className="text-gray-400 text-sm">
@@ -63,17 +52,13 @@ const Home = () => {
             Separate dashboards for Admin and Employees for better control.
           </p>
         </div>
-
       </section>
 
       {/* ROLE SECTION */}
       <section className="px-6 py-12 max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
-
         {/* Admin */}
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
-          <h3 className="text-xl font-semibold mb-2 text-emerald-400">
-            Admin
-          </h3>
+          <h3 className="text-xl font-semibold mb-2 text-emerald-400">Admin</h3>
           <ul className="text-gray-400 text-sm space-y-2">
             <li>• Create and assign tasks</li>
             <li>• Monitor employee performance</li>
@@ -92,7 +77,6 @@ const Home = () => {
             <li>• Track personal progress</li>
           </ul>
         </div>
-
       </section>
 
       {/* CTA SECTION */}
@@ -103,17 +87,14 @@ const Home = () => {
 
         <button
           onClick={() => navigate("/login")}
-          className="mt-6 px-6 py-3 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-lg font-semibold transition"
+          className="mt-6 px-6 py-3 cursor-pointer active:scale-95 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-lg font-semibold transition"
         >
           Login to Continue
         </button>
       </section>
 
       {/* FOOTER */}
-      <footer className="text-center text-gray-500 text-sm py-6 border-t border-gray-700">
-        © 2026 Employee Manager System
-      </footer>
-
+      <Footer />
     </div>
   );
 };
