@@ -3,3 +3,11 @@
 #tasklist::-webkit-scrollbar{
     display: none;
 }
+
+#alltask::-webkit-scrollbar{
+    display: none;
+}
+
+body::-webkit-scrollbar{
+    display: none;
+}
