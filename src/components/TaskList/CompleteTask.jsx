@@ -1,21 +1,61 @@
+// import React from "react";
+
+// const CompleteTask = () => {
+//   return (
+//     <div className="min-w-[200px] sm:min-w-[250px] bg-gray-800 border border-gray-700 rounded-2xl p-5 flex-shrink-0 hover:bg-gray-700 transition">
+//       <div className="flex justify-between items-center">
+//         <span className="bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full text-xs">
+//           Medium
+//         </span>
+//         <span className="text-gray-400 text-xs">2 April 2026</span>
+//       </div>
+//       <h3 className="text-lg font-semibold mt-4">Build Login UI</h3>
+//       <p className="text-sm text-gray-400 mt-2">
+//         Create a responsive login page with validation and UX improvements.
+//       </p>
+//       <button className="mt-4 w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-sm font-medium transition">
+//         Mark as Completed
+//       </button>
+//     </div>
+//   );
+// };
+
+// export default CompleteTask;
+
+
 import React from "react";
 
-const CompleteTask = () => {
+const CompleteTask = ({ data }) => {
   return (
-    <div className="min-w-[200px] sm:min-w-[250px] bg-gray-800 border border-gray-700 rounded-2xl p-5 flex-shrink-0 hover:bg-gray-700 transition">
-      <div className="flex justify-between items-center">
-        <span className="bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full text-xs">
-          Medium
-        </span>
-        <span className="text-gray-400 text-xs">2 April 2026</span>
+    <div className="w-[280px] h-[320px] shrink-0 bg-gray-800 border border-gray-700 rounded-2xl p-5 flex flex-col justify-between hover:bg-gray-700 transition">
+
+      {/* Top Section */}
+      <div>
+        <div className="flex justify-between items-center">
+          <span className="bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full text-xs">
+            {data.category}
+          </span>
+          <span className="text-gray-400 text-xs">
+            {data.taskDate}
+          </span>
+        </div>
+
+        <h3 className="text-lg font-semibold mt-4 line-clamp-2">
+          {data?.taskTitle}
+        </h3>
+
+        <p className="text-sm text-gray-400 mt-2 line-clamp-3">
+          {data.taskDescription}
+        </p>
       </div>
-      <h3 className="text-lg font-semibold mt-4">Build Login UI</h3>
-      <p className="text-sm text-gray-400 mt-2">
-        Create a responsive login page with validation and UX improvements.
-      </p>
-      <button className="mt-4 w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-sm font-medium transition">
-        Mark as Completed
-      </button>
+
+      {/* Bottom Section */}
+      <div className="flex flex-col gap-2 mt-4">
+        <button className="w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-sm font-medium transition">
+          Mark as Completed
+        </button>
+      </div>
+
     </div>
   );
 };
