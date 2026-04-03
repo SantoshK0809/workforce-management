@@ -23,16 +23,30 @@ const App = () => {
   //   }
   // }, [authData]);
 
+  
+
   useEffect(() => {
     setLocalStorage();
-    const storedUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
-    if (storedUser) {
-      setUser(storedUser.role);
+    const storedValue = localStorage.getItem("loggedInUser");
 
-      if (storedUser.role === "employee") {
-        setLoggedInUserData(storedUser.data);
+    if (!storedValue) {
+      console.log("User is not loggedIn");
+      return;
+    }
+
+    try {
+      // const storedUser = JSON.parse(localStorage.getItem("loggedInUser"));
+      const storedUser = JSON.parse(storedValue);
+      if (storedUser) {
+        setUser(storedUser.role);
+        if (storedUser.role === "employee") {
+          setLoggedInUserData(storedUser.data);
+        }
       }
+    } catch (err) {
+      console.error("Invalid JSON in localStorage:", error);
+      localStorage.removeItem("loggedInUser"); // clean corrupted data
     }
   }, []);
 

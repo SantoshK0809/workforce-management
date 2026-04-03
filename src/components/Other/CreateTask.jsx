@@ -1,19 +1,76 @@
-import React from "react";
+import React, { useState } from "react";
 
 const CreateTask = () => {
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskDate, setTaskDate] = useState("");
+  const [taskDescription, setTaskDescription] = useState("");
+  const [assignTo, setAssignTo] = useState("");
+  const [category, setCategory] = useState("");
+
+  const [newTask, setNewTask] = useState({});
+
+  const handleTask = (e) => {
+    e.preventDefault();
+    // console.log(
+    //   "Task Created successfully.",
+    //   taskTitle,
+    //   taskDescription,
+    //   taskDate,
+    //   category,
+    //   assignTo,
+    // );
+
+    setNewTask({
+      taskTitle,
+      taskDate,
+      taskDescription,
+      assignTo,
+      category,
+      active: false,
+      newTask: true,
+      completed: false,
+      failed: false,
+    });
+
+    const emp = JSON.parse(localStorage.getItem("employees"));
+    console.log("Lelo tumhara data - ", emp);
+
+    emp.forEach((e) => {
+      if (e.firstName == assignTo) {
+        const data = e.tasks.push(newTask);
+        
+      }
+    });
+
+    setTaskTitle("");
+    setAssignTo("");
+    setCategory("");
+    setTaskDescription("");
+    setTaskDate("");
+  };
+
   return (
     <>
       {/* Form Card */}
       <div className="mt-6 bg-white/10 backdrop-blur-md border border-gray-700 rounded-2xl p-4 sm:p-6 md:p-8 shadow-lg">
         <h2 className="text-2xl sm:text-3xl font-bold mb-6">Create Task</h2>
 
-        <form className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <form
+          onSubmit={(e) => {
+            handleTask(e);
+          }}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+        >
           {/* LEFT SECTION */}
           <div className="flex flex-col gap-4">
             {/* Task Title */}
             <div>
               <label className="text-sm text-gray-300">Task Title</label>
               <input
+                value={taskTitle}
+                onChange={(e) => {
+                  setTaskTitle(e.target.value);
+                }}
                 type="text"
                 placeholder="Make a UI design"
                 className="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-600 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 outline-none"
@@ -24,8 +81,12 @@ const CreateTask = () => {
             <div>
               <label className="text-sm text-gray-300">Date</label>
               <input
+                value={taskDate}
+                onChange={(e) => {
+                  setTaskDate(e.target.value);
+                }}
                 type="date"
-                className="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-600 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 outline-none"
+                className="w-full mt-1 p-3 rounded-lg bg-gray-500 text-black border border-gray-600 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 outline-none"
               />
             </div>
 
@@ -33,6 +94,10 @@ const CreateTask = () => {
             <div>
               <label className="text-sm text-gray-300">Assign To</label>
               <input
+                value={assignTo}
+                onChange={(e) => {
+                  setAssignTo(e.target.value);
+                }}
                 type="text"
                 placeholder="Enter employee name"
                 className="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-600 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 outline-none"
@@ -43,6 +108,10 @@ const CreateTask = () => {
             <div>
               <label className="text-sm text-gray-300">Category</label>
               <input
+                value={category}
+                onChange={(e) => {
+                  setCategory(e.target.value);
+                }}
                 type="text"
                 placeholder="Design / Dev / Testing"
                 className="w-full mt-1 p-3 rounded-lg bg-gray-800 border border-gray-600 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 outline-none"
@@ -54,6 +123,10 @@ const CreateTask = () => {
           <div className="flex flex-col">
             <label className="text-sm text-gray-300 mb-1">Description</label>
             <textarea
+              value={taskDescription}
+              onChange={(e) => {
+                setTaskDescription(e.target.value);
+              }}
               placeholder="Enter task details..."
               className="w-full h-full min-h-[200px] p-3 rounded-lg bg-gray-800 border border-gray-600 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 outline-none resize-none"
             ></textarea>

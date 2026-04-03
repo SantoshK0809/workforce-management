@@ -4,7 +4,7 @@
     display: none;
 }
 
-#alltask::-webkit-scrollbar{
+#task::-webkit-scrollbar{
     display: none;
 }
 

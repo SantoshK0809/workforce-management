@@ -27,6 +27,7 @@ import CompleteTask from "./CompleteTask";
 import FailedTask from "./FailedTask";
 
 const TaskList = ({ data }) => {
+  console.log(data)
   return (
     <div className="mt-10">
       <h2 className="text-xl font-semibold text-white mb-4">Your Tasks</h2>
@@ -35,17 +36,22 @@ const TaskList = ({ data }) => {
         {/* Card */}
 
         {data.tasks.map((e, idx) => {
+          console.log("Checking the data of active task - ",e.active)
           if (e.active) {
-            return <AcceptTask key={idx} />;
+            console.log("Checking the data - ",e.active);
+            return <AcceptTask key={idx} data={e} />;
           }
           if (e.newTask) {
-            return <NewTask key={idx} />;
+            console.log("Checking the data new task - ",e.newTask);
+            return <NewTask key={idx} data={e} />;
           }
           if (e.completed) {
-            return <CompleteTask key={idx} />;
+            console.log("Checking the data completed - ",e.completed);
+            return <CompleteTask key={idx} data={e} />;
           }
           if (e.failed) {
-            return <FailedTask key={idx} />;
+            console.log("Checking the data in Failed - ",e.failed);
+            return <FailedTask key={idx} data={e} />;
           }
         })}
 
