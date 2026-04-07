@@ -2,11 +2,11 @@ import React, { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 
 const AllTask = () => {
-  const authData = useContext(AuthContext);
+  const [userData, setUserData] = useContext(AuthContext);
 
-  console.log(authData.employees);
+  // console.log(userData.employees);
 
-  if (!authData) {
+  if (!userData) {
     console.log("Data is Loading");
   }
 
@@ -24,7 +24,7 @@ const AllTask = () => {
       </div>
 
       <div id="task" className=" h-[80%]">
-        {authData.employees.map(function (e, idx) {
+        {userData && userData.employees && userData.employees.map(function (e, idx) {
           return (
             <div
               key={idx}

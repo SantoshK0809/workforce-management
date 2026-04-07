@@ -11,19 +11,9 @@ import { AuthContext } from "./context/AuthProvider";
 const App = () => {
   const [user, setUser] = useState(null);
   const [loggedInUserData, setLoggedInUserData] = useState(null);
-  const authData = useContext(AuthContext);
-  console.log(authData);
+  const [userData, setUserData] = useContext(AuthContext);
+  console.log(userData);
 
-  // useEffect(() => {
-  //   if (authData) {
-  //     const loggedInUser = localStorage.getItem("loggedInUser");
-  //     if (loggedInUser) {
-  //       setUser(loggedInUser.role);
-  //     }
-  //   }
-  // }, [authData]);
-
-  
 
   useEffect(() => {
     setLocalStorage();
@@ -64,9 +54,9 @@ const App = () => {
         JSON.stringify({ role: "admin", data: admin }),
       );
       return "admin";
-    } else if (authData) {
+    } else if (userData) {
       // } else if (authData && authData.employees) {
-      const employee = authData.employees.find(
+      const employee = userData.employees.find(
         (e) => email == e.email && password == e.password,
       );
       if (employee) {
