@@ -1,6 +1,10 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
+import { AuthContext } from "../../context/AuthProvider";
 
 const CreateTask = () => {
+
+  const [userData, setUserData] = useContext(AuthContext)
+
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDate, setTaskDate] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
@@ -11,16 +15,8 @@ const CreateTask = () => {
 
   const handleTask = (e) => {
     e.preventDefault();
-    // console.log(
-    //   "Task Created successfully.",
-    //   taskTitle,
-    //   taskDescription,
-    //   taskDate,
-    //   category,
-    //   assignTo,
-    // );
 
-    setNewTask({
+    const newTaskObj = {
       taskTitle,
       taskDate,
       taskDescription,
@@ -30,17 +26,23 @@ const CreateTask = () => {
       newTask: true,
       completed: false,
       failed: false,
-    });
+    };
 
-    const emp = JSON.parse(localStorage.getItem("employees"));
+    const emp = userData.employees;
     console.log("Lelo tumhara data - ", emp);
 
     emp.forEach((e) => {
       if (e.firstName == assignTo) {
-        const data = e.tasks.push(newTask);
-        
+        e.tasks.push(newTaskObj);
+        e.taskNumbers.newTask = e.taskNumbers.newTask + 1;
       }
     });
+
+    setUserData({ ...userData, employees: emp });
+    console.log(emp);
+
+    // console.log(emp)
+    // localStorage.setItem('employees', JSON.stringify(emp))
 
     setTaskTitle("");
     setAssignTo("");
@@ -57,6 +59,7 @@ const CreateTask = () => {
 
         <form
           onSubmit={(e) => {
+            
             handleTask(e);
           }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-6"
